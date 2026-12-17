@@ -259,7 +259,7 @@ async function loadStats(){
 
         if(cards[0]) cards[0].textContent = reportsSnap.size;
         if(cards[1]) cards[1].textContent = reportsSnap.size;
-        if(cards[2]) cards[2].textContent = "$" + totalAmount;
+        if(cards[2]) cards[2].textContent = "₹" + totalAmount;
         if(cards[3]) cards[3].textContent = mmSnap.size;
 
     }catch(error){
@@ -295,7 +295,7 @@ async function loadManageData(){
             <div class="manage-item">
                 <div>
                     <h3>${name}</h3>
-                    <p>${data.type || "report"} | ${data.amount || "$0"} | ID: ${data.user_id || "N/A"}</p>
+                    <p>${data.type || "report"} | ${data.amount || "₹0"} | ID: ${data.user_id || "N/A"}</p>
                     <span class="report-status ${status}">
                         ${statusText}
                     </span>

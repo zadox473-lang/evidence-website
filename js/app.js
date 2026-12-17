@@ -97,7 +97,7 @@ if(report.timestamp){
 
                 <div class="report-meta">
     <span>${reportDate}</span>
-    <h4>${report.amount || "$0"}</h4>
+    <h4>${report.amount || "₹0"}</h4>
 </div>
             </div>
 
@@ -167,7 +167,7 @@ function updateStats(){
 
     if(statNumbers[0]) statNumbers[0].textContent = totalReports;
     if(statNumbers[1]) statNumbers[1].textContent = totalScammers;
-    if(statNumbers[2]) statNumbers[2].textContent = "$" + totalAmount;
+    if(statNumbers[2]) statNumbers[2].textContent = "₹" + totalAmount;
 }
 
 async function updateTrustedCount(){
