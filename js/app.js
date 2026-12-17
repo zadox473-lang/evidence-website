@@ -1,3 +1,4 @@
+import { safe } from "./safe.js";
 import { db } from "./firebase.js";
 
 import {
@@ -194,7 +195,7 @@ async function loadReports(){
         snapshot.forEach(doc => {
             allReports.push({
                 id: doc.id,
-                ...doc.data()
+                ...safe(doc.data())
             });
         });
 

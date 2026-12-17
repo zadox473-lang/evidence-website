@@ -88,7 +88,7 @@ reportDescription.parentNode.insertBefore(
         setTags(data.type);
 
         evidenceBtn.onclick = () => {
-            window.open(data.proof_channel || "https://t.me/DwcProtect", "_blank");
+            if(String(data.proof_channel || "").startsWith("https://t.me/")) window.open(data.proof_channel, "_blank", "noopener");
         };
 
     }catch(error){

@@ -1,3 +1,4 @@
+import { safe } from "./safe.js";
 import { db } from "./firebase.js";
 
 import {
@@ -24,7 +25,7 @@ async function loadMiddlemen(){
         }
 
         snap.forEach(item => {
-            const data = item.data();
+            const data = safe(item.data());
 
             middlemenGrid.innerHTML += `
                 <div class="report-card">

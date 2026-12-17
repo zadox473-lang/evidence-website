@@ -20,20 +20,6 @@
 
             <h1 style="margin-bottom:30px;">Admin Login</h1>
 
-            <input 
-                id="email"
-                type="email"
-                placeholder="Admin Email"
-                class="admin-input"
-            >
-
-            <input 
-                id="password"
-                type="password"
-                placeholder="Password"
-                class="admin-input"
-            >
-
             <button id="loginBtn" class="admin-submit" style="width:100%;">
                 Login
             </button>
@@ -45,7 +31,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCkMVWQ4NCqV7yJIUwBwu2NImetw7zUJeY",
@@ -62,17 +48,14 @@
         const loginBtn = document.getElementById("loginBtn");
         const errorBox = document.getElementById("loginError");
 
+        loginBtn.textContent = "Sign in with Google";
         loginBtn.addEventListener("click", async () => {
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value.trim();
-
             errorBox.textContent = "";
-
             try {
-                await signInWithEmailAndPassword(auth, email, password);
+                await signInWithPopup(auth, new GoogleAuthProvider());
                 window.location.href = "admin.html";
             } catch (error) {
-                errorBox.textContent = "Invalid email or password.";
+                errorBox.textContent = "Sign in failed.";
             }
         });
     </script>

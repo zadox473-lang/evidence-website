@@ -1,3 +1,4 @@
+import { safe } from "./safe.js";
 import { db, auth } from "./firebase.js";
 
 import {
@@ -15,11 +16,14 @@ import {
     signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-const ADMIN_EMAIL = "admin@gmail.com";
-
-onAuthStateChanged(auth, (user) => {
-    if (!user || user.email !== ADMIN_EMAIL) {
-        signOut(auth);
+// access is decided by the database rules: only the admin can read appeals
+onAuthStateChanged(auth, async (user) => {
+    try {
+        if (!user) throw new Error("signed out");
+        await getDocs(collection(db, "appeals"));
+        document.body.style.visibility = "visible";
+    } catch (e) {
+        await signOut(auth);
         window.location.href = "login.html";
     }
 });
@@ -248,7 +252,7 @@ async function loadStats(){
         let totalAmount = 0;
 
         reportsSnap.forEach(item => {
-            totalAmount += cleanAmount(item.data().amount);
+            totalAmount += cleanAmount(safe(item.data()).amount);
         });
 
         const cards = document.querySelectorAll(".admin-stat-card h2");
@@ -274,7 +278,7 @@ async function loadManageData(){
     const reportsSnap = await getDocs(collection(db, "reports"));
 
     reportsSnap.forEach(item => {
-        const data = item.data();
+        const data = safe(item.data());
 
         const name =
             data.username ||
@@ -313,7 +317,7 @@ async function loadManageData(){
     const mmSnap = await getDocs(collection(db, "middlemen"));
 
     mmSnap.forEach(item => {
-        const data = item.data();
+        const data = safe(item.data());
 
         manageList.innerHTML += `
             <div class="manage-item">
@@ -382,7 +386,7 @@ async function loadAppeals(){
     }
 
     appealsSnap.forEach(item => {
-        const data = item.data();
+        const data = safe(item.data());
 
         notificationList.innerHTML += `
             <div class="manage-item appeal-item">
