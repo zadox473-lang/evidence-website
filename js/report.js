@@ -6,7 +6,8 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const params = new URLSearchParams(window.location.search);
-const reportId = params.get("id");
+let reportId = params.get("id") || decodeURIComponent(window.location.pathname.split("/").filter(Boolean).pop() || "");
+if (/^\d+$/.test(reportId)) reportId = "case-" + reportId;
 
 const reportName = document.getElementById("reportName");
 const reportUserId = document.getElementById("reportId");
