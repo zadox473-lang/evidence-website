@@ -9,9 +9,6 @@ body::after{bottom:14vh;left:-24vmax;transform:rotate(-38deg);animation-delay:2.
 .main-content{position:relative;z-index:1}
 @keyframes pulse{50%{opacity:.15}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes ringspin{to{transform:rotateX(72deg) rotate(360deg)}}
-@keyframes ringspin2{to{transform:rotateX(72deg) rotate(-360deg)}}
-@keyframes sway{0%,100%{transform:translateY(0) rotateY(-16deg)}50%{transform:translateY(-12px) rotateY(16deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes edge{to{--a:360deg}}
 /* header */
@@ -32,11 +29,6 @@ body::after{bottom:14vh;left:-24vmax;transform:rotate(-38deg);animation-delay:2.
 .hero-cta a:first-child{background:linear-gradient(180deg,#ff2b38,#b00014);box-shadow:0 0 26px rgba(255,30,45,.55)}
 .hero-cta a:hover{transform:translateY(-3px);box-shadow:0 0 34px rgba(255,30,45,.8)}
 .shield-panel{position:relative;background:none!important;border:none!important;box-shadow:none!important;perspective:900px}
-.shield-bg{opacity:.55;mix-blend-mode:screen;mask-image:radial-gradient(circle,#000 35%,transparent 72%);-webkit-mask-image:radial-gradient(circle,#000 35%,transparent 72%)}
-.shield-panel::before,.shield-panel::after{content:"";position:absolute;left:50%;top:62%;border-radius:50%;pointer-events:none;border:2px solid rgba(255,40,50,.85);box-shadow:0 0 22px rgba(255,30,45,.9),inset 0 0 22px rgba(255,30,45,.5)}
-.shield-panel::before{width:78%;height:78%;margin:-39% 0 0 -39%;animation:ringspin 9s linear infinite}
-.shield-panel::after{width:58%;height:58%;margin:-29% 0 0 -29%;border-style:dashed;animation:ringspin2 14s linear infinite}
-.shield-img{animation:sway 6s ease-in-out infinite;filter:drop-shadow(0 0 34px rgba(255,20,40,.85))}
 /* cards */
 .stat-card,.report-card,.search-section,.report-card,.full-report-card{position:relative;background:var(--glass)!important;backdrop-filter:blur(14px);border:1px solid rgba(255,40,50,.22)!important;border-radius:22px!important;box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 26px rgba(255,20,40,.10);transition:.35s;animation:rise .6s both}
 .stat-card::before,.report-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--a),transparent 0 72%,#ff3040 88%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:edge 6s linear infinite}
@@ -57,3 +49,11 @@ body::after{bottom:14vh;left:-24vmax;transform:rotate(-38deg);animation-delay:2.
 .site-footer b{color:#fff}
 @media(max-width:700px){.shield-panel::before,.shield-panel::after{top:55%}.brand small{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* shield v2: no rings, clean glow */
+.shield-bg{opacity:.95;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse at center,#000 52%,transparent 80%);mask-image:radial-gradient(ellipse at center,#000 52%,transparent 80%)}
+.shield-panel::before{content:"";position:absolute;left:50%;top:52%;width:70%;height:70%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,30,45,.32),transparent 68%);filter:blur(18px);animation:glowpulse 5s ease-in-out infinite;pointer-events:none}
+.embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.shield-3d{z-index:3}
+.shield-img{animation:shieldfloat 7s ease-in-out infinite;transform-origin:center;filter:drop-shadow(0 0 22px rgba(255,35,50,.75))}
+@keyframes shieldfloat{0%,100%{transform:translateY(0) scale(1.3) rotateY(-9deg)}50%{transform:translateY(-8px) scale(1.34) rotateY(9deg)}}
+@keyframes glowpulse{50%{opacity:.45;transform:translate(-50%,-50%) scale(1.08)}}
